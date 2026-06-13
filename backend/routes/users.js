@@ -4,7 +4,7 @@ const { authMiddleware, adminMiddleware } = require('../middleware/authMiddlewar
 
 const router = express.Router();
 
-// ── BUSCAR USUARIOS por nombre o DNI (Admin, paginado) ────────────────────
+// buscar usuarios por nombre o DNI (Admin, paginado) ────────────────────
 // GET /api/users/search?q=texto&page=1&limit=10
 router.get('/search', authMiddleware, adminMiddleware, async (req, res) => {
   try {
@@ -46,7 +46,7 @@ router.get('/search', authMiddleware, adminMiddleware, async (req, res) => {
   }
 });
 
-// ── LISTAR TODOS LOS USUARIOS (Admin, paginado) ───────────────────────────
+// lstar todos los usuaruis ───────────────────────────
 // GET /api/users?page=1&limit=10
 router.get('/', authMiddleware, adminMiddleware, async (req, res) => {
   try {

@@ -4,10 +4,10 @@ const Config  = require('../models/Config');
 const { authMiddleware, adminMiddleware } = require('../middleware/authMiddleware');
 
 const router = express.Router();
-// Todas las rutas de este router requieren token + rol admin
+
 router.use(authMiddleware, adminMiddleware);
 
-// ── ESTADÍSTICAS DE VENTAS ────────────────────────────────────────────────
+// estadisticas ventas
 // GET /api/admin/stats
 router.get('/stats', async (req, res) => {
   try {
@@ -40,7 +40,7 @@ router.get('/stats', async (req, res) => {
   }
 });
 
-// ── LISTADO DE VENTAS (paginado) ──────────────────────────────────────────
+// listdado de venta
 // GET /api/admin/sales?page=1&limit=10
 router.get('/sales', async (req, res) => {
   try {
@@ -69,7 +69,7 @@ router.get('/sales', async (req, res) => {
   }
 });
 
-// ── LEER CONFIGURACIÓN ────────────────────────────────────────────────────
+// configuracion del evento a leer
 // GET /api/admin/config
 router.get('/config', async (req, res) => {
   try {
@@ -77,7 +77,7 @@ router.get('/config', async (req, res) => {
     if (!config) {
       config = await Config.create({ singleton: true });
     } else {
-      // Si el documento existe pero le faltan los campos de evento, los asignamos y guardamos
+      // si el documento existe pero le faltan los campos de evento, los asignamos y guardamos
       let updated = false;
       const rawDoc = config.toObject({ defaults: false });
       if (rawDoc.eventTitle === undefined) { config.eventTitle = 'UEFA Champions League Final'; updated = true; }
@@ -97,7 +97,7 @@ router.get('/config', async (req, res) => {
   }
 });
 
-// ── ACTUALIZAR CONFIGURACIÓN ──────────────────────────────────────────────
+// actualizar informacion
 // PUT /api/admin/config
 router.put('/config', async (req, res) => {
   try {

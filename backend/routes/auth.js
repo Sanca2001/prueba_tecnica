@@ -5,22 +5,22 @@ const User = require('../models/User');
 
 const router = express.Router();
 
-// Registro de usuario
+// registro de usuario
 router.post('/register', async (req, res) => {
   try {
     const { dni, email, name, lastName, password, role } = req.body;
 
-    // Verificar si el usuario ya existe
+    // verifica si el usuario ya existe
     const existingUser = await User.findOne({ $or: [{ email }, { dni }] });
     if (existingUser) {
       return res.status(400).json({ message: 'El usuario con ese email o DNI ya existe.' });
     }
 
-    // Hashear contraseña
+    // hashear contraseña
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    // Crear nuevo usuario
+    // crear nuevo usuario
     const newUser = new User({
       dni,
       email,
@@ -39,24 +39,24 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// Inicio de Sesión
+// inicio de Sesión
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Verificar usuario
+    // verificar usuario
     const user = await User.findOne({ email });
     if (!user) {
       return res.status(400).json({ message: 'Credenciales inválidas.' });
     }
 
-    // Verificar contraseña
+    // verificar contraseña
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return res.status(400).json({ message: 'Credenciales inválidas.' });
     }
 
-    // Crear JWT
+    // crear JWT
     const payload = {
       id: user._id,
       role: user.role,
@@ -82,7 +82,7 @@ router.post('/login', async (req, res) => {
   }
 });
 
-// Sesión actual — refresca datos desde BD y emite token nuevo
+// sesión actual — refresca datos desde BD y emite token nuevo
 router.get('/me', async (req, res) => {
   try {
     const authHeader = req.headers.authorization;
@@ -93,11 +93,11 @@ router.get('/me', async (req, res) => {
     const token = authHeader.split(' ')[1];
     const decoded = require('jsonwebtoken').verify(token, process.env.JWT_SECRET);
 
-    // Buscar datos frescos desde la BD (por si cambió el rol)
+    // buscar datos frescos desde la BD (por si cambió el rol)
     const user = await User.findById(decoded.id, '-password');
     if (!user) return res.status(404).json({ message: 'Usuario no encontrado.' });
 
-    // Emitir un nuevo token con el rol actual de la BD
+    // emitir un nuevo token con el rol actual de la BD
     const newToken = require('jsonwebtoken').sign(
       { id: user._id, role: user.role, name: user.name },
       process.env.JWT_SECRET,

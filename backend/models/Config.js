@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
 const configSchema = new mongoose.Schema({
-  // Solo existirá UN documento de configuración en la BD
+  // solo existirá UN documento de configuración en la BD
   singleton: {
     type: Boolean,
     default: true,
